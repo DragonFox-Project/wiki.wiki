@@ -18,3 +18,9 @@
 **The provided instructions are for our ROMs. These will only work if you follow every section and step precisely.
 Do not continue after something fails!**
 
+## Basic requirements 
+1. Read through the instructions at least once before actually following them, so as to avoid any problems due to any missed steps!
+2. Make sure your computer has `adb`. Setup instructions can be found [here](https://wiki.lineageos.org/adb_fastboot_guide).
+3. Enable USB debugging on your device.
+4. Boot your device with the stock OS at least once and check every functionality.
+5. Our ROMs are provided as-is with no warranty. While we attempt to verify everything works you are installing this at your own risk!
