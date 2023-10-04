@@ -24,3 +24,9 @@ Do not continue after something fails!**
 3. Enable USB debugging on your device.
 4. Boot your device with the stock OS at least once and check every functionality.
 5. Our ROMs are provided as-is with no warranty. While we attempt to verify everything works you are installing this at your own risk!
+
+> **WARNING**: Before following these instructions please ensure that the device is currently using Android 13 (Android 12 on devices without 13) firmware.
+> If the vendor provided multiple updates for that version, e.g. security updates, make sure you are on the latest!
+> If your current installation is newer or older than Android 13 (Android 12 on devices without 13), please upgrade or downgrade to the required version before proceeding (guides can be found on the internet!).
+
+**By continuing reading you are confirming that you've met all of the basic requirements and read the warnings.**
