@@ -94,7 +94,7 @@ Heimdall is a cross-platform, open-source tool for interfacing with Download mod
 
 ### Installing a custom recovery using heimdall
 1. Download ROM Recovery. Simply download the latest recovery file for your device.
-    > **IMPORTANT**: Use ROM recovery. Other recoveries may not work for installation or updates. We strongly recommend to use the one linked above!
+    > **IMPORTANT**: Use ROM recovery. Other recoveries may not work for installation or updates. We strongly recommend to use the one mentioned above!
 2. Power off the device, and boot it into download mode:
     * With the device powered off, hold **Volume Down** + **Volume Up** and connect USB cable to PC.
     * Now, click the button that the on screen instructions correlate to “Continue”, and insert the USB cable into the device.
@@ -107,5 +107,29 @@ Heimdall is a cross-platform, open-source tool for interfacing with Download mod
     > **NOTE**: The device will continue to display `Downloading... Do not turn off target!!` even after the process is complete.
 5. Unplug the USB cable from your device.
 6. Manually reboot into recovery, this may require pulling the device’s battery out and putting it back in, or if you have a non-removable battery, press the Volume Down + Power buttons for 8~10 seconds until the screen turns black & release the buttons _immediately_ when it does, then boot to recovery:
+    * Reboot and immediately hold **Volume Up** + **Power** while the device is connected to a PC via USB cable.
+    > **NOTE**: Be sure to reboot into recovery immediately after installing the custom recovery. If you don’t the stock ROM will overwrite the custom recovery with the stock recovery, and you’ll need to flash it again.
+
+## Installation with Odin
+Odin is a Windows/Linux proprietary Samsung tool for interfacing with Download mode on Samsung devices. The preferred method of installing a custom recovery is through Download Mode – rooting the stock firmware is neither necessary nor required.
+
+### Windows
+1. Get [Samsung drivers](https://developer.samsung.com/mobile/file/4d05badf-eaea-4095-af16-3aabfad74760) for Odin and install them
+2. Download Odin 3.14.4
+    * We're not providing sources for this, find that yourself
+3. Unpack it and launch
+4. Power off the device, and boot it into download mode:
+    * With the device powered off, hold **Volume Down** + **Volume Up** and connect USB cable to PC.
+    * Now, click the button that the on screen instructions correlate to “Continue”, and insert the USB cable into the device.
+5. If the device shows up in Odin, you can continue. Otherwise, ensure you installed drivers properly.
+6. Download ROM Recovery. Simply download the latest recovery file for your device.
+    > **IMPORTANT**: Use ROM recovery. Other recoveries may not work for installation or updates. We strongly recommend to use the one mentioned above!
+7. On your machine, rename downloaded recovery to `recovery.img` and using 7-zip or other archiver with tar support, pack it into .tar, so you will have `recovery.tar`
+8. Turn off Auto-Restart in options
+9. Select your `recovery.tar` in AP in Odin and press Start
+10. A transfer bar will appear on the device showing the recovery image being flashed.
+    > **NOTE**: The device will continue to display `Downloading... Do not turn off target!!` even after the process is complete.
+11. Unplug the USB cable from your device.
+12. Manually reboot into recovery, this may require pulling the device’s battery out and putting it back in, or if you have a non-removable battery, press the Volume Down + Power buttons for 8~10 seconds until the screen turns black & release the buttons _immediately_ when it does, then boot to recovery:
     * Reboot and immediately hold **Volume Up** + **Power** while the device is connected to a PC via USB cable.
     > **NOTE**: Be sure to reboot into recovery immediately after installing the custom recovery. If you don’t the stock ROM will overwrite the custom recovery with the stock recovery, and you’ll need to flash it again.
