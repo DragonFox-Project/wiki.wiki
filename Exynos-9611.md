@@ -103,6 +103,12 @@ Heimdall is a cross-platform, open-source tool for interfacing with Download mod
     heimdall flash --RECOVERY recovery.img --no-reboot
     ```
     > **TIP**: The file may not be named identically to what stands in this command, and may be in different path, so adjust accordingly. If the file is wrapped in a zip or tar file, extract the file first, because Heimdall is not going to do it for you.
+    * If recovery you are flashing needs vbmeta (this might be listed in post, if it's not - you probably still need one), then find a proper (null) vbmeta for your device in Telegram or other sources, and flash it using
+        ```
+        heimdall flash --VBMETA vbmeta.img --no-reboot
+        ```
+        > **TIP**: The file may not be named identically to what stands in this command, and may be in different path, so adjust accordingly. If the file is wrapped in a zip or tar file, extract the file first, because Heimdall is not going to do it for you.
+
 4. A transfer bar will appear on the device showing the recovery image being flashed.
     > **NOTE**: The device will continue to display `Downloading... Do not turn off target!!` even after the process is complete.
 5. Unplug the USB cable from your device.
@@ -129,7 +135,10 @@ Odin is a Windows/Linux proprietary Samsung tool for interfacing with Download m
 9. Select your `recovery.tar` in AP in Odin and press Start
 10. A transfer bar will appear on the device showing the recovery image being flashed.
     > **NOTE**: The device will continue to display `Downloading... Do not turn off target!!` even after the process is complete.
-11. Unplug the USB cable from your device.
-12. Manually reboot into recovery, this may require pulling the device’s battery out and putting it back in, or if you have a non-removable battery, press the Volume Down + Power buttons for 8~10 seconds until the screen turns black & release the buttons _immediately_ when it does, then boot to recovery:
+11. If recovery you are flashing needs vbmeta (this might be listed in post, if it's not - you probably still need one), then find a proper (null) vbmeta for your device in Telegram or other sources, and flash it, by putting it into AP the same way and flashing without Auto-Reboot
+    > **TIP**: The file might be just .img, if so, compress it into .tar the same way you did it with recovery.img
+
+12. Unplug the USB cable from your device.
+13. Manually reboot into recovery, this may require pulling the device’s battery out and putting it back in, or if you have a non-removable battery, press the Volume Down + Power buttons for 8~10 seconds until the screen turns black & release the buttons _immediately_ when it does, then boot to recovery:
     * Reboot and immediately hold **Volume Up** + **Power** while the device is connected to a PC via USB cable.
     > **NOTE**: Be sure to reboot into recovery immediately after installing the custom recovery. If you don’t the stock ROM will overwrite the custom recovery with the stock recovery, and you’ll need to flash it again.
