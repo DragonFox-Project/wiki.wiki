@@ -12,3 +12,9 @@
 * Do NOT use TWRP for our ROMs, nor don't use multidisabler and/or Disable DM Verity/Force Encryption
 > Our ROMs are force encrypted for security and better quality of fingerprint. Decryption is deprecated in Android since years ago, and this also may cause instability. Our vendor is in erofs, making it decrypted without proper knowledge is impossible anyways.
 > If you use TWRP over provided recovery, DO NOT expect any support from our side.
+* DRM is in L3, this is due to bootloader unlock, and technically unfixable now. 
+> If you need Netflix/etc - use stock ROM with locked bootloader.
+
+**The provided instructions are for our ROMs. These will only work if you follow every section and step precisely.
+Do not continue after something fails!**
+
