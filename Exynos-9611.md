@@ -5,16 +5,16 @@ This guide covers installing our ROMs onto Samsung devices powered by Exynos 961
 ## WARNING!
 * On Samsung, we don't have fastboot, we have only Odin
 * VoLTE, VoWiFi, ViLTE/ViWiFi, etc are BROKEN!
-> If you own Jio SIM, it will never work on AOSP! <br/>
-> They're impossible to fix due to the nature of Samsung, using custom implementations of those on OneUI and  being incompatible with AOSP ones. It's currently impossible to make those working.
+    > If you own Jio SIM, it will never work on AOSP! <br/>
+    > They're impossible to fix due to the nature of Samsung, using custom implementations of those on OneUI and  being incompatible with AOSP ones. It's currently impossible to make those working.
 * Camera quality is significantly worse, even with Google Camera Go
-> Making full Google Camera work is currently impossible here, due to missing Camera2 API in Full/Level 3. <br/>
-> Porting Samsung one is also not possible
+    > Making full Google Camera work is currently impossible here, due to missing Camera2 API in Full/Level 3. <br/>
+    > Porting Samsung one is also not possible
 * Do NOT use TWRP for our ROMs, nor don't use multidisabler and/or Disable DM Verity/Force Encryption
-> Our ROMs are force encrypted for security and better quality of fingerprint. Decryption is deprecated in Android since years ago, and this also may cause instability. Our vendor is in erofs, making it decrypted without proper knowledge is impossible anyways. <br/>
-> If you use TWRP over provided recovery, DO NOT expect any support from our side.
+    > Our ROMs are force encrypted for security and better quality of fingerprint. Decryption is deprecated in Android since years ago, and this also may cause instability. Our vendor is in erofs, making it decrypted without proper knowledge is impossible anyways. <br/>
+    > If you use TWRP over provided recovery, DO NOT expect any support from our side.
 * DRM is in L3, this is due to bootloader unlock, and technically unfixable now. 
-> If you need Netflix/etc - use stock ROM with locked bootloader.
+    > If you need Netflix etc - use stock ROM with locked bootloader.
 
 **The provided instructions are for our ROMs. These will only work if you follow every section and step precisely.
 Do not continue after something fails!**
@@ -91,3 +91,21 @@ Heimdall is a cross-platform, open-source tool for interfacing with Download mod
     heimdall print-pit
     ```
 6. If the device reboots that indicates that Heimdall is installed and working properly. If it does not, please refollow these instructions to verify steps weren’t missed, try a different USB cable, and a different USB port.
+
+### Installing a custom recovery using heimdall
+1. Download ROM Recovery. Simply download the latest recovery file for your device.
+    > **IMPORTANT**: Use ROM recovery. Other recoveries may not work for installation or updates. We strongly recommend to use the one linked above!
+2. Power off the device, and boot it into download mode:
+    * With the device powered off, hold **Volume Down** + **Volume Up** and connect USB cable to PC.
+    * Now, click the button that the on screen instructions correlate to “Continue”, and insert the USB cable into the device.
+3. On your machine, open a Command Prompt or PowerShell (Windows) window, or Terminal (Linux or macOS) window, and type:
+    ```
+    heimdall flash --RECOVERY recovery.img --no-reboot
+    ```
+    > **TIP**: The file may not be named identically to what stands in this command, and may be in different path, so adjust accordingly. If the file is wrapped in a zip or tar file, extract the file first, because Heimdall is not going to do it for you.
+4. A transfer bar will appear on the device showing the recovery image being flashed.
+    > **NOTE**: The device will continue to display `Downloading... Do not turn off target!!` even after the process is complete.
+5. Unplug the USB cable from your device.
+6. Manually reboot into recovery, this may require pulling the device’s battery out and putting it back in, or if you have a non-removable battery, press the Volume Down + Power buttons for 8~10 seconds until the screen turns black & release the buttons _immediately_ when it does, then boot to recovery:
+    * Reboot and immediately hold **Volume Up** + **Power** while the device is connected to a PC via USB cable.
+    > **NOTE**: Be sure to reboot into recovery immediately after installing the custom recovery. If you don’t the stock ROM will overwrite the custom recovery with the stock recovery, and you’ll need to flash it again.
