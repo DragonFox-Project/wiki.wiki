@@ -37,8 +37,22 @@ Installation on your device requires a specific firmware version to be installed
 * Firmware refers to a device-specific set of images that are included in, and updated by the stock OS
 * Our ROMs builds for this device require a specific version of the stock OS to be installed prior to following the installation guide
 * Please ensure that you are checking the Android version, and not the vendor OS version
-> Please re-read this section as many times as necessary to fully understand the requirements
+* Please re-read this section as many times as necessary to fully understand the requirements
 
 > **NOTE**: If you are unsure what firmware version you are currently on, we strongly recommend returning to the corresponding stock OS before following the installation guide!
-> Failing to install the correct firmware version prior to installation may result in failure to install LineageOS, unexpected crashes post-installation, or permanent damage to your device!
 
+Failing to install the correct firmware version prior to installation may result in failure to install LineageOS, unexpected crashes post-installation, or permanent damage to your device!
+
+## Pre-Install Instructions
+> **WARNING**: The following instructions will unlock the bootloader and wipe all userdata on the device.
+
+1. Connect the device to a Wi-Fi network.
+2. Enable Developer Options by pressing the “Build Number” option in the “Settings” app within the “About” menu
+* From within the Developer options menu, enable OEM unlock.
+3. Power off the device, and boot it into download mode:
+* With the device powered off, hold **Volume Down** + **Volume Up** and connect USB cable to PC.
+* Now, click the button that the onscreen instructions correlate to “Continue” and/or “Unlock Bootloader”.
+4. Your device will reboot, you may now unplug the USB cable from your device.
+5. The device will demand you format userdata, please follow the onscreen instructions to do so.
+6. Run through Android Setup skipping everything you can, then connect the device to a Wi-Fi network.
+7. Re-enable Development settings by clicking the “Build Number” option 10 times, in the “Settings” app within the “About” menu, and verify that “OEM Unlock” is still enabled in the “Developer options” menu.
