@@ -1,5 +1,6 @@
-# Installing our ROMs onto Samsung devices powered by Exynos 9611
-### Galaxy A51 4G, Galaxy M21, Galaxy M31, Galaxy M31s, Galaxy F41
+# Installation
+This guide covers installing our ROMs onto Samsung devices powered by Exynos 9611
+(Galaxy A51 4G, Galaxy M21, Galaxy M31, Galaxy M31s, Galaxy F41)
 
 ## WARNING!
 * On Samsung, we don't have fastboot, we have only Odin
@@ -18,7 +19,7 @@
 **The provided instructions are for our ROMs. These will only work if you follow every section and step precisely.
 Do not continue after something fails!**
 
-## Basic requirements 
+# Basic requirements 
 1. Read through the instructions at least once before actually following them, so as to avoid any problems due to any missed steps!
 2. Make sure your computer has `adb`. Setup instructions can be found [here](https://wiki.lineageos.org/adb_fastboot_guide).
 3. Enable USB debugging on your device.
@@ -31,7 +32,7 @@ Do not continue after something fails!**
 
 **By continuing reading you are confirming that you've met all of the basic requirements and read the warnings.**
 
-## Checking the correct firmware
+# Checking the correct firmware
 Installation on your device requires a specific firmware version to be installed before you continue.
 
 * Firmware refers to a device-specific set of images that are included in, and updated by the stock OS
@@ -43,7 +44,7 @@ Installation on your device requires a specific firmware version to be installed
 
 Failing to install the correct firmware version prior to installation may result in failure to install LineageOS, unexpected crashes post-installation, or permanent damage to your device!
 
-## Pre-Install Instructions
+# Pre-Install Instructions
 > **WARNING**: The following instructions will unlock the bootloader and wipe all userdata on the device.
 
 1. Connect the device to a Wi-Fi network.
