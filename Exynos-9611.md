@@ -187,3 +187,20 @@ Odin is a Windows/Linux proprietary Samsung tool for interfacing with Download m
 12. Manually reboot into recovery, this may require pulling the device’s battery out and putting it back in, or if you have a non-removable battery, press the Volume Down + Power buttons for 8~10 seconds until the screen turns black & release the buttons _immediately_ when it does, then boot to recovery:
     * Reboot and immediately hold **Volume Up** + **Power** while the device is connected to a PC via USB cable.
     > **NOTE**: Be sure to reboot into recovery immediately after installing the custom recovery. If you don’t the stock ROM will overwrite the custom recovery with the stock recovery, and you’ll need to flash it again.
+
+## Installing ROM from recovery
+1. Download the ROM installation package that you would like to install or build the package yourself.
+    * LeafOS is shipped in Vanilla and GMS variants
+    * LineageOS is Vanilla only
+        * (Optionally): If you want to install an application package add-on such as [Google Apps](https://wiki.lineageos.org/gapps.html) (use the `arm64` architecture), please read and follow the instructions on [Google Apps page](https://wiki.lineageos.org/gapps.html)
+    * Installing non-DragonFox ROMs in those recoveries also should be possible 
+2. If you are not in recovery, reboot into recovery:
+    * Reboot and immediately hold **Volume Up** + **Power** while the device is connected to a PC via USB cable.
+3. Now tap **Factory Reset**, then **Format data** / **factory reset** and continue with the formatting process. This will remove encryption and delete all files stored in the internal storage, as well as format your cache partition (if you have one).
+4. Return to the main menu.
+5. Sideload the ROM `.zip` package but **do not reboot** before you read/followed the rest of the instructions!
+    * On the device, select “Apply Update”
+    * If you use adb, then select “Apply from ADB” to begin sideload.
+        * On the host machine, sideload the package using: `adb sideload filename.zip`.
+        > **TIP**: Normally, adb will report `Total xfer: 1.00x`, but in some cases, even if the process succeeds the output will stop at 47% and report `adb: failed to read command: Success`. In some cases it will report `adb: failed to read command: No error` or `adb: failed to read command: Undefined error: 0` which is also fine.
+    * If you use sdcard, copy `.zip` package to sdcard, and select it in recovery, install it.
