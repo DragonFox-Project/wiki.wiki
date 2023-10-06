@@ -142,3 +142,48 @@ Odin is a Windows/Linux proprietary Samsung tool for interfacing with Download m
 13. Manually reboot into recovery, this may require pulling the device’s battery out and putting it back in, or if you have a non-removable battery, press the Volume Down + Power buttons for 8~10 seconds until the screen turns black & release the buttons _immediately_ when it does, then boot to recovery:
     * Reboot and immediately hold **Volume Up** + **Power** while the device is connected to a PC via USB cable.
     > **NOTE**: Be sure to reboot into recovery immediately after installing the custom recovery. If you don’t the stock ROM will overwrite the custom recovery with the stock recovery, and you’ll need to flash it again.
+
+### Linux
+1. Download [Odin 4](https://xdaforums.com/t/official-samsung-odin-v4-1-2-1-dc05e3ea-for-linux.4453423/)
+2. Unpack it
+    * Execute `chmod +x odin4`
+    * Now copy `odin4` into a directory in $PATH, a common one on most distros will be /usr/local/bin. For example `cp odin4 /usr/local/bin`. You can verify Odin 4 is functioning by opening a Terminal and running `odin4 -v`.
+3. Power off the device, and boot it into download mode:
+    * With the device powered off, hold **Volume Down** + **Volume Up** and connect USB cable to PC.
+    * Now, click the button that the on screen instructions correlate to “Continue”, and insert the USB cable into the device.
+4. Execute `odin4 -l`
+    * If the device shows up, aka you have USB path from Odin, you can continue. Otherwise, ensure your device is seen by PC 
+    > **IMPORTANT**: You may need to set up your system to detect your device on LINUX host. <br/>
+    > create this file: /etc/udev/rules.d/51-android.rules <br/>
+    > to add a line to the file:
+    > ```
+    > SUBSYSTEM=="usb", ATTR{idVendor}=="04e8", MODE="0666", GROUP="plugdev"
+    > ```
+    >  (http://developer.android.com/tools/device.html) <br/> And you maybe need to unload a module cdc_acm before downloading. (This is only needed for older kernels.)
+    > ```
+    > $sudo rmmod cdc_acm
+    > ```
+    > **OR**
+    > ```
+    > echo "blacklist cdc_acm" > /etc/modprobe.d/cdc_acm-blacklist.conf
+    > ```
+6. Download ROM Recovery. Simply download the latest recovery file for your device.
+    > **IMPORTANT**: Use ROM recovery. Other recoveries may not work for installation or updates. We strongly recommend to use the one mentioned above!
+7. On your machine, rename downloaded recovery to `recovery.img` and using p7zip or other archiver with tar support, like stock `tar -cf`, pack it into .tar, so you will have `recovery.tar`
+8. On your machine, Terminal window in dir with recovery.tar, and run:
+    ```
+    odin4 -a recovery.tar
+    ```
+    > **TIP**: The file may not be named identically to what stands in this command, and may be in different path, so adjust accordingly. If the file is not in dir you are in, adjust path or cd to dir, because Odin4 is not going to do it for you.
+9. A transfer bar will appear on the device showing the recovery image being flashed.
+    > **NOTE**: The device will continue to display `Downloading... Do not turn off target!!` even after the process is complete.
+10. If recovery you are flashing needs vbmeta (this might be listed in post, if it's not - you probably still need one), then find a proper (null) vbmeta for your device in Telegram or other sources, and flash it using
+    ```
+    odin4 -a vbmeta.tar
+    ```
+    > **TIP**: The file may not be named identically to what stands in this command, and may be in different path, so adjust accordingly. If the file is not wrapped into tar, using p7zip or other archiver with tar support, like stock `tar -cf`, pack your `vbmeta.img` into .tar, so you will have `vbmeta.tar`, because Odin4 is not going to do it for you.
+
+11. Unplug the USB cable from your device.
+12. Manually reboot into recovery, this may require pulling the device’s battery out and putting it back in, or if you have a non-removable battery, press the Volume Down + Power buttons for 8~10 seconds until the screen turns black & release the buttons _immediately_ when it does, then boot to recovery:
+    * Reboot and immediately hold **Volume Up** + **Power** while the device is connected to a PC via USB cable.
+    > **NOTE**: Be sure to reboot into recovery immediately after installing the custom recovery. If you don’t the stock ROM will overwrite the custom recovery with the stock recovery, and you’ll need to flash it again.
