@@ -202,16 +202,24 @@ Odin is a Windows/Linux proprietary Samsung tool for interfacing with Download m
     * On the device, select “Apply Update”
     * If you use adb, then select “Apply from ADB” to begin sideload.
         * On the host machine, sideload the package using: `adb sideload filename.zip`.
-    > [!NOTE] <br/>
+    > **NOTE**:
     > Normally, adb will report `Total xfer: 1.00x`, but in some cases, even if the process succeeds the output will stop at 47% and report `adb: failed to read command: Success`. In some cases it will report `adb: failed to read command: No error` or `adb: failed to read command: Undefined error: 0` which is also fine.
     * If you use sdcard, copy `.zip` package to sdcard, and select it in recovery, install it.
 
 ## Installing Add-Ons
-> **NOTE**: If you don’t want to install any add-on (such as Google Apps), you can skip this whole section!
-info_outline
+> **NOTE**: If you don’t want to install any add-on (such as Google Apps), or you're using GMS variant, you can skip this whole section!
 
-> **NOTE**: Add-ons aren’t signed with LineageOS’s official key, and therefore when they are sideloaded, Lineage Recovery will present a screen that says Signature verification failed, this is expected, please click Continue.
+> **NOTE**: Add-ons aren’t signed with ROM’s official key, and therefore when they are sideloaded, ROM Recovery will present a screen that says Signature verification failed, this is expected, please click Continue.
 
-> **WARNING**: If you want the Google Apps add-on on your device, you must follow this step before booting into LineageOS for the first time!
+> **WARNING**: If you want the Google Apps add-on on your device, you must follow this step before booting into ROM for the first time!
 
-Repeat the sideload steps above for all desired packages in sequence.
+1. Repeat the sideload steps above for all desired packages in sequence.
+
+## All set!
+Once you have installed everything successfully, you can now reboot your device into the OS for the first time!
+* Click the back arrow in the top left of the screen, then “Reboot system now”.
+
+> **NOTE**: The first boot usually takes no longer than 15 minutes, depending on the device. If it takes longer, you may have missed a step, otherwise feel free to get assistance.
+
+## Get assistance
+After you’ve double checked that you followed the steps precisely, didn’t skip any and still have questions or got stuck, feel free to ask in [our telegram](https://t.me/dragonfoxchat) or in GitHub Issues here
